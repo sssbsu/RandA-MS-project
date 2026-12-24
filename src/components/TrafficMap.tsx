@@ -48,6 +48,7 @@ export function TrafficMap({
   const hotspotsLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const routeLineRef = useRef<L.LayerGroup | null>(null);
+  const didMountPanRef = useRef(false);
 
   const [layerFilter, setLayerFilter] = useState<MapLayerFilter>('all');
   const [showHotspots, setShowHotspots] = useState(true);
@@ -58,12 +59,43 @@ export function TrafficMap({
       : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
   }, [darkMode]);
 
+  const safeFlyTo = (lat: number, lng: number, zoom: number, duration = 0.45) => {
+    const map = mapRef.current;
+    if (!map || !Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(zoom)) {
+      return;
+    }
+    const size = map.getSize();
+    if (!size || size.x <= 0 || size.y <= 0) {
+      map.invalidateSize();
+      map.setView([lat, lng], zoom, { animate: false });
+      return;
+    }
+    const current = map.getCenter();
+    const sameSpot =
+      Math.abs(current.lat - lat) < 0.0001 &&
+      Math.abs(current.lng - lng) < 0.0001 &&
+      Math.abs(map.getZoom() - zoom) < 0.01;
+    if (sameSpot) {
+      return;
+    }
+    try {
+      map.stop();
+      map.flyTo([lat, lng], zoom, { duration });
+    } catch {
+      map.setView([lat, lng], zoom, { animate: false });
+    }
+  };
+
   // Initialize Leaflet map once
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    const el = containerRef.current;
+    if (!el || mapRef.current) return;
 
-    const map = L.map(containerRef.current, {
-      center: [selectedPlace.lat, selectedPlace.lng],
+    const initialLat = Number.isFinite(selectedPlace.lat) ? selectedPlace.lat : 35.189;
+    const initialLng = Number.isFinite(selectedPlace.lng) ? selectedPlace.lng : 128.078;
+
+    const map = L.map(el, {
+      center: [initialLat, initialLng],
       zoom: 13,
       zoomControl: true,
       attributionControl: true,
@@ -81,7 +113,22 @@ export function TrafficMap({
 
     mapRef.current = map;
 
+    const rafId = window.requestAnimationFrame(() => {
+      map.invalidateSize();
+    });
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        map.invalidateSize();
+      });
+      observer.observe(el);
+    }
+
     return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      map.stop();
       map.remove();
       mapRef.current = null;
     };
@@ -116,13 +163,17 @@ export function TrafficMap({
     for (const link of ordered) {
       if (layerFilter === 'congested' && link.grade === '1') continue;
       if (link.coords.length < 2) continue;
+      const validCoords = link.coords.filter(
+        ([lat, lng]) => Number.isFinite(lat) && Number.isFinite(lng)
+      );
+      if (validCoords.length < 2) continue;
 
       const color = getGradeColor(link.grade);
       const isSlowOrCongested = link.grade !== '1';
       const weight = link.grade === '3' ? 5 : link.grade === '2' ? 4 : 2.5;
       const opacity = isSlowOrCongested ? 0.92 : darkMode ? 0.55 : 0.62;
 
-      const polyline = L.polyline(link.coords, {
+      const polyline = L.polyline(validCoords, {
         color,
         weight,
         opacity,
@@ -161,6 +212,7 @@ export function TrafficMap({
     if (!showHotspots || layerFilter === 'places' || !congestedAreas.length) return;
 
     for (const area of congestedAreas.slice(0, 35)) {
+      if (!Number.isFinite(area.lat) || !Number.isFinite(area.lng)) continue;
       const radius = Math.min(18, Math.max(6, 5 + area.cnt * 1.4));
       const color = area.cnt >= 5 ? '#dc2626' : '#d97706';
       const circle = L.circleMarker([area.lat, area.lng], {
@@ -187,6 +239,14 @@ export function TrafficMap({
     if (!group) return;
     group.clearLayers();
     if (!originCoordinate) return;
+    if (
+      !Number.isFinite(originCoordinate.lat) ||
+      !Number.isFinite(originCoordinate.lng) ||
+      !Number.isFinite(selectedPlace.lat) ||
+      !Number.isFinite(selectedPlace.lng)
+    ) {
+      return;
+    }
 
     const line = L.polyline(
       [
@@ -253,26 +313,25 @@ export function TrafficMap({
     }
   }, [places, selectedPlace, nearbyTrafficByPlace, darkMode, onSelectPlace]);
 
-  // Smooth pan when selectedPlace changes
+  // Smooth pan when selectedPlace changes (skip initial mount since L.map already centered)
   useEffect(() => {
+    if (!didMountPanRef.current) {
+      didMountPanRef.current = true;
+      return;
+    }
     const map = mapRef.current;
     if (!map) return;
-    map.flyTo([selectedPlace.lat, selectedPlace.lng], Math.max(map.getZoom(), 13), {
-      duration: 0.45,
-    });
+    safeFlyTo(selectedPlace.lat, selectedPlace.lng, Math.max(map.getZoom(), 13), 0.45);
   }, [selectedPlace.lat, selectedPlace.lng]);
 
   // Smooth pan when user clicks a specific road section from the congestion table
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !focusTarget) return;
-    map.flyTo([focusTarget.lat, focusTarget.lng], focusTarget.zoom, {
-      duration: 0.5,
-    });
+    if (!focusTarget) return;
+    safeFlyTo(focusTarget.lat, focusTarget.lng, focusTarget.zoom, 0.5);
   }, [focusTarget]);
 
   const handleRecenterJinju = () => {
-    mapRef.current?.flyTo([35.184, 128.095], 12, { duration: 0.45 });
+    safeFlyTo(35.184, 128.095, 12, 0.45);
   };
 
   const formattedTime = dataTimestamp
