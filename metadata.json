@@ -1,0 +1,6 @@
+{
+  "name": "진주 길라잡이",
+  "description": "진주시 ITS 실시간 교통체증·통계 정보와 대표 관광지 정보를 결합한 스마트 길찾기 및 여행 가이드",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

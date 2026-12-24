@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>진주 길라잡이 | Jinju Journey</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%231f4d3a%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2258%22 fill=%22white%22 font-family=%22serif%22>J</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="진주 길라잡이 홈">
+        <span class="brand-mark">J</span>
+        <span>진주 길라잡이</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="active" href="#search">길찾기</a>
+        <a href="#places">명소</a>
+        <a href="#tips">관광정보</a>
+      </nav>
+      <button class="icon-button" id="themeButton" aria-label="테마 변경">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow"><span></span> JINJU TRAVEL GUIDE</div>
+          <h1>진주까지,<br /><em>어떻게 갈까요?</em></h1>
+          <p>출발지와 이동수단을 선택하면 진주의 대표 명소까지<br class="desktop-break" /> 가장 편한 길과 예상 소요시간을 안내합니다.</p>
+        </div>
+      </section>
+
+      <section class="search-section" id="search">
+        <form class="search-card" id="routeForm">
+          <div class="field origin-field">
+            <label for="origin">출발지</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+              <input id="origin" type="text" list="originList" placeholder="예: 서울역 또는 현재 위치" autocomplete="off" />
+              <datalist id="originList">
+                <option value="서울역"></option>
+                <option value="부산역"></option>
+                <option value="대전역"></option>
+                <option value="광주송정역"></option>
+                <option value="대구역"></option>
+                <option value="인천공항"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="field destination-field">
+            <label for="destination">도착지</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+              <select id="destination"></select>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </div>
+          </div>
+
+          <fieldset class="transport-field">
+            <legend>이동수단</legend>
+            <div class="transport-options">
+              <label class="transport-option">
+                <input type="radio" name="transport" value="transit" checked />
+                <span class="option-icon"><svg viewBox="0 0 24 24"><path d="M6 17h12M7 17v2M17 17v2M6 5h12l1 3v7H5V8l1-3Zm2 3h8"/></svg></span>
+                <span>대중교통</span>
+              </label>
+              <label class="transport-option">
+                <input type="radio" name="transport" value="driving" />
+                <span class="option-icon"><svg viewBox="0 0 24 24"><path d="m5 16-1 2v2h3l1-2h8l1 2h3v-2l-1-2-2-7H7l-2 7Zm2-4h10l1 3H6l1-3ZM7 18h.01M17 18h.01"/></svg></span>
+                <span>자동차</span>
+              </label>
+              <label class="transport-option">
+                <input type="radio" name="transport" value="walking" />
+                <span class="option-icon"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m10 21 2-6-3-3 2-5 4 3 3 1M12 15l4 6M9 12l-3 3"/></svg></span>
+                <span>도보</span>
+              </label>
+              <label class="transport-option">
+                <input type="radio" name="transport" value="cycling" />
+                <span class="option-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="m6 17 4-7 4 7H6l3-4h6l3 4M10 10h4l2-3"/></svg></span>
+                <span>자전거</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="search-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            길찾기
+          </button>
+        </form>
+      </section>
+
+      <section class="results" id="places" aria-live="polite">
+        <aside class="place-detail" id="placeDetail">
+          <div class="detail-image-wrap">
+            <img id="detailImage" src="" alt="" />
+            <span class="image-count" id="imageCount">1 / 7</span>
+          </div>
+          <div class="detail-body">
+            <div class="detail-heading">
+              <div>
+                <span class="category" id="detailCategory"></span>
+                <h2 id="detailTitle"></h2>
+              </div>
+              <button class="favorite-button" id="favoriteButton" aria-label="즐겨찾기">
+                <svg viewBox="0 0 24 24"><path d="M12 21S4 16.5 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 16.5 12 21 12 21Z"/></svg>
+              </button>
+            </div>
+            <p class="address" id="detailAddress"></p>
+            <p class="description" id="detailDescription"></p>
+            <a class="photo-credit" id="photoSource" target="_blank" rel="noopener noreferrer">사진 출처: <span id="photoCredit"></span></a>
+            <button class="map-button" id="detailMapButton">
+              지도에서 보기
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <div class="route-panel">
+          <div class="route-tabs">
+            <span id="routeOriginLabel">출발지 미선택</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <strong id="routeDestinationLabel">진주성</strong>
+          </div>
+
+          <div class="route-summary" id="routeSummary">
+            <div class="summary-icon" id="summaryIcon"></div>
+            <div>
+              <span>예상 소요시간</span>
+              <strong id="routeTime">출발지를 입력하세요</strong>
+            </div>
+            <div class="distance">
+              <span>직선 거리</span>
+              <strong id="routeDistance">-</strong>
+            </div>
+          </div>
+
+          <div class="map-wrap">
+            <iframe id="mapFrame" title="진주 관광지 지도" loading="lazy"></iframe>
+            <div class="map-overlay">
+              <span id="mapBadge">진주성</span>
+            </div>
+          </div>
+
+          <div class="provider-links">
+            <button class="provider naver" id="naverRoute">네이버 지도</button>
+            <button class="provider kakao" id="kakaoRoute">카카오맵</button>
+            <button class="provider google" id="googleRoute">구글 지도</button>
+          </div>
+          <p class="route-note">* 예상 시간은 평균 속도와 직선 거리로 계산한 참고값입니다. 실제 경로는 지도 앱에서 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="place-strip" id="placeStrip">
+        <div class="strip-heading">
+          <div>
+            <span>JINJU ATTRACTIONS</span>
+            <h2>진주 관광지 모음</h2>
+          </div>
+          <div class="strip-controls">
+            <button id="prevPlace" aria-label="이전 명소"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button id="nextPlace" aria-label="다음 명소"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="place-cards" id="placeCards"></div>
+      </section>
+
+      <section class="tips" id="tips">
+        <div>
+          <span>TRAVEL TIP</span>
+          <h2>더 쉽게 떠나는 진주 여행</h2>
+        </div>
+        <div class="tip-grid">
+          <article><strong>철도 이용</strong><p>서울·부산에서 진주역까지 편리하게 이동할 수 있습니다.</p></article>
+          <article><strong>가을 축제</strong><p>10월 진주남강유등축제는 야간 방문이 특히 아름답습니다.</p></article>
+          <article><strong>추천 코스</strong><p>진주성 → 촉석루 → 진주남강유등축제장 순서로 둘러보세요.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>JINJU JOURNEY</span>
+      <p>대한민국 진주의 이야기를 길로 만나다.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
