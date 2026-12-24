@@ -1,0 +1,47 @@
+VS Code, Flutter, Firebase, GitHub Desktop 환경을 구축하려면 순서대로 SDK, 에디터, CLI 도구, 그리고 협업 툴을 설치해야 합니다.
+개발 환경이 꼬이지 않도록 아래 5단계 순서대로 진행하는 것을 권장합니다.
+
+1단계: 기본 필수 도구 설치 (Git & GitHub Desktop)
+
+가장 먼저 버전 관리를 위한 Git과 GitHub Desktop을 설치합니다.
+• Git 설치: Git 공식 웹사이트에서 운영체제에 맞는 버전을 설치합니다. (설치 시 기본 옵션 유지)
+• GitHub Desktop 설치: GitHub Desktop 다운로드 페이지에서 프로그램을 설치하고 GitHub 계정으로 로그인합니다.
+
+2단계: Flutter SDK 및 플랫폼 빌드 도구 설치
+
+앱을 실행하고 빌드할 수 있는 엔진을 설치합니다.
+1. Flutter SDK: Flutter 공식 설치 가이드에서 압축 파일을 다운로드해 원하는 폴더(예: C:\src\flutter 또는 ~/development/flutter)에 압축을 풉니다. (한글이나 공백이 없는 경로 권장)
+2. 환경 변수(PATH) 등록: 터미널(명령 프롬프트) 어디서든 flutter 명령어를 쓸 수 있도록 flutter/bin 경로를 시스템 환경 변수에 추가합니다.
+3. Android Studio 설치: 안드로이드 에뮬레이터와 SDK를 쓰기 위해 Android Studio를 설치합니다. 실행 후 SDK Manager에서 Android SDK Command-line Tools를 체크하여 설치합니다.
+4. (macOS 사용자만 해당) Xcode 설치: App Store에서 Xcode를 설치하고 한 번 실행해 라이선스에 동의합니다.
+
+3단계: VS Code 및 확장 프로그램(Extension) 설치
+
+코드를 작성할 에디터를 세팅합니다.
+1. VS Code 공식 사이트에서 프로그램을 설치합니다.
+2. VS Code를 실행한 뒤 왼쪽 메뉴의 Extensions(확장, Ctrl+Shift+X)에서 아래 두 가지를 검색해 설치합니다.
+	• Flutter (설치 시 Dart 확장 프로그램도 자동으로 함께 설치됨)
+	• Error Lens (선택 사항이지만 코드 에러를 줄 단위로 바로 보여줘 매우 유용함)
+
+4단계: Firebase CLI 및 FlutterFire CLI 설치
+
+터미널 명령어로 Firebase와 Flutter 프로젝트를 쉽게 연결하기 위한 도구입니다.
+1. Node.js 설치: Firebase CLI 설치를 위해 Node.js 공식 사이트에서 LTS 버전을 설치합니다.
+2. Firebase CLI 설치: 터미널을 열고 아래 명령어를 입력합니다.bash
+npm install -g firebase-tools
+코드를 사용할 때는 주의가 필요합니다.
+3. Firebase 로그인: 설치 후 터미널에 입력하여 브라우저에서 구글 계정으로 로그인합니다.bash
+firebase login
+코드를 사용할 때는 주의가 필요합니다.
+4. FlutterFire CLI 활성화: Flutter와 Firebase를 자동으로 연동해 주는 도구를 설치합니다.bash
+dart pub global activate flutterfire_cli
+코드를 사용할 때는 주의가 필요합니다.
+
+5단계: 최종 설치 상태 점검 (flutter doctor)
+
+모든 설치가 끝났다면 터미널에 아래 명령어를 입력해 누락된 항목이 없는지 확인합니다.
+bash
+flutter doctor
+코드를 사용할 때는 주의가 필요합니다.
+• 확인 포인트: Flutter, Android toolchain, VS Code 항목 앞에 초록색 체크 표시(✓)가 뜨면 개발 준비가 완료된 것입니다. (Windows 환경이라면 Visual Studio 항목은 데스크톱 앱 개발용이므로 모바일 앱만 만드신다면 무시해도 됩니다.)
+사용 중인 운영체제(Windows 또는 macOS)와 현재 어느 단계까지 설치하셨는지 알려주시면, 환경 변수 설정이나 flutter doctor에서 발생하는 오류 해결을 바로 도와드릴 수 있습니다.
